@@ -4,10 +4,13 @@ services:
     arguments: ['kmfri_enterprise']
   kmfri_enterprise.content:
     class: Drupal\kmfri_enterprise\Repository\HubContent
-    arguments: ['@extension.list.module']
+    arguments: ['@extension.list.module', '@config.factory']
   kmfri_enterprise.catalogue:
     class: Drupal\kmfri_enterprise\Repository\Catalogue
-    arguments: ['@extension.list.module']
+    arguments: ['@extension.list.module', '@cache.default', '@config.factory']
+  kmfri_enterprise.content_repository:
+    class: Drupal\kmfri_enterprise\Repository\ContentRepository
+    arguments: ['@kmfri_enterprise.repository', '@config.factory', '@plugin.manager.menu.link', '@kmfri_enterprise.catalogue']
   kmfri_enterprise.repository:
     class: Drupal\kmfri_enterprise\Repository\HubRepository
     arguments: ['@config.factory', '@cache.default', '@kmfri_enterprise.content', '@logger.channel.kmfri_enterprise', '@kmfri_enterprise.catalogue']

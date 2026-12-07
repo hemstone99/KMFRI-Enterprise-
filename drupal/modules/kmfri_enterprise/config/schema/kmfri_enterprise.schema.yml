@@ -5,9 +5,23 @@ kmfri_enterprise.settings:
     database_key:
       type: string
       label: 'Key of the settings.php $databases entry that points at kmfri_services_db'
+    editor_database_key:
+      type: string
+      label: 'Key of the settings.php $databases entry for the content editor account'
     flood_limit:
       type: integer
       label: 'Quotation requests allowed per client IP within the window'
     flood_window:
       type: integer
       label: 'Flood window in seconds'
+
+kmfri_enterprise.content:
+  type: config_object
+  label: 'KMFRI Enterprise Services Hub editorial content overrides'
+  mapping:
+    hub:
+      type: text
+      label: 'hub.yml override (YAML); empty = shipped file'
+    laboratories:
+      type: text
+      label: 'laboratories.yml override (YAML); empty = shipped file'

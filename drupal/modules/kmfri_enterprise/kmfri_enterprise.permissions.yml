@@ -12,3 +12,7 @@ manage kmfri inquiries:
   title: 'Manage quotation requests'
   description: 'Move inquiries through the workflow and export inquiry data (contains client contact details).'
   restrict access: true
+edit kmfri content:
+  title: 'Edit hub content'
+  description: 'Add, change and remove services, tariffs, the catalogue register, research centres, vessels, datasets, the service charter, client feedback and site text published on the hub.'
+  restrict access: true

@@ -9,4 +9,5 @@ weight: 3
 is_admin: false
 permissions:
   - 'access kmfri dashboard'
+  - 'edit kmfri content'
   - 'manage kmfri inquiries'

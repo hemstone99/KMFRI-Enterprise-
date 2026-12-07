@@ -246,3 +246,67 @@ kmfri_enterprise.admin.settings:
     _permission: 'administer kmfri enterprise hub'
   options:
     _admin_route: FALSE
+
+# Website content (kmfri_services_db content tables and editorial YAML).
+kmfri_enterprise.admin.content:
+  path: '/admin/kmfri/content'
+  defaults:
+    _controller: '\Drupal\kmfri_enterprise\Controller\ContentController::overview'
+    _title: 'Website content'
+  requirements:
+    _permission: 'access kmfri dashboard'
+  options:
+    _admin_route: FALSE
+kmfri_enterprise.admin.content_list:
+  path: '/admin/kmfri/content/{type}'
+  defaults:
+    _controller: '\Drupal\kmfri_enterprise\Controller\ContentController::list'
+    _title: 'Website content'
+  requirements:
+    _permission: 'access kmfri dashboard'
+    type: '[a-z_]+'
+  options:
+    _admin_route: FALSE
+kmfri_enterprise.admin.content_add:
+  path: '/admin/kmfri/content/{type}/add'
+  defaults:
+    _controller: '\Drupal\kmfri_enterprise\Controller\ContentController::add'
+    _title: 'Add'
+  requirements:
+    _permission: 'edit kmfri content'
+    type: '[a-z_]+'
+  options:
+    _admin_route: FALSE
+kmfri_enterprise.admin.content_edit:
+  path: '/admin/kmfri/content/{type}/{id}/edit'
+  defaults:
+    _controller: '\Drupal\kmfri_enterprise\Controller\ContentController::edit'
+    _title: 'Edit'
+  requirements:
+    _permission: 'edit kmfri content'
+    type: '[a-z_]+'
+    id: '[a-z0-9-]+'
+  options:
+    _admin_route: FALSE
+kmfri_enterprise.admin.content_delete:
+  path: '/admin/kmfri/content/{type}/{id}/delete'
+  defaults:
+    _controller: '\Drupal\kmfri_enterprise\Controller\ContentController::delete'
+    _title: 'Delete'
+  requirements:
+    _permission: 'edit kmfri content'
+    type: '[a-z_]+'
+    id: '[a-z0-9-]+'
+  options:
+    _admin_route: FALSE
+kmfri_enterprise.admin.site_content:
+  path: '/admin/kmfri/site-content/{file}'
+  defaults:
+    _controller: '\Drupal\kmfri_enterprise\Controller\ContentController::siteContent'
+    _title: 'Site text'
+    file: 'hub'
+  requirements:
+    _permission: 'edit kmfri content'
+    file: 'hub|laboratories'
+  options:
+    _admin_route: FALSE

@@ -48,6 +48,16 @@ final class SettingsForm extends ConfigFormBase {
       '#default_value' => $key,
       '#required' => TRUE,
     ];
+    $editorKey = $config->get('editor_database_key') ?: 'kmfri_services_admin';
+    $form['editor_database_key'] = [
+      '#type' => 'textfield',
+      '#title' => $this->t('Content editor connection key'),
+      '#description' => $this->t('Key of the <code>$databases</code> entry for the editor account that may change hub content (services, tariffs, stations, vessels, datasets, charter, catalogue). @state', [
+        '@state' => Database::getConnectionInfo($editorKey) ? $this->t('Configured: content editing is enabled.') : $this->t('Not configured: content pages are read-only.'),
+      ]),
+      '#default_value' => $editorKey,
+      '#required' => TRUE,
+    ];
     $form['flood_limit'] = [
       '#type' => 'number',
       '#title' => $this->t('Quotation requests allowed per client IP'),
@@ -74,6 +84,7 @@ final class SettingsForm extends ConfigFormBase {
   public function submitForm(array &$form, FormStateInterface $form_state): void {
     $this->config('kmfri_enterprise.settings')
       ->set('database_key', trim($form_state->getValue('database_key')))
+      ->set('editor_database_key', trim($form_state->getValue('editor_database_key')))
       ->set('flood_limit', (int) $form_state->getValue('flood_limit'))
       ->set('flood_window', (int) $form_state->getValue('flood_window'))
       ->save();

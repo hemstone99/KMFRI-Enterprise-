@@ -43,6 +43,19 @@
           </li>
         {% endfor %}
       </ul>
+      {% if content_nav %}
+        <p class="kd-nav__heading">{{ 'Website content'|t }}</p>
+        <ul>
+          {% for item in content_nav %}
+            <li>
+              <a href="{{ item.url }}" class="kd-nav__link{{ item.active ? ' is-active' : '' }}"{% if item.active %} aria-current="page"{% endif %} title="{{ item.label }}">
+                {{ kmfri_icon(item.icon, 'w-5 h-5 shrink-0') }}
+                <span class="kd-sidebar__label flex-1">{{ item.label }}</span>
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
       <p class="kd-nav__heading">{{ 'Shortcuts'|t }}</p>
       <ul>
         <li><a href="{{ site_url }}" class="kd-nav__link" title="{{ 'Public hub'|t }}">{{ kmfri_icon('globe', 'w-5 h-5 shrink-0') }}<span class="kd-sidebar__label flex-1">{{ 'Public hub'|t }}</span></a></li>

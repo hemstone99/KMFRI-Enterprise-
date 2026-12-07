@@ -454,6 +454,13 @@
     .kd-filters__actions { width: 100%; }
     .kd-filters__actions .btn { flex: 1; }
   }
+  /* Website content forms */
+  .kd-contentform .form-item { margin-bottom: 1.1rem; }
+  .kd-contentform .form-type-checkbox label { display: inline; margin-left: .4rem; font-size: .875rem; }
+  .kd-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .8125rem; line-height: 1.5; tab-size: 2; white-space: pre; }
+  .btn.kd-danger { background: #b42318; border-color: #b42318; color: #fff; }
+  .btn.kd-danger:hover { background: #912018; border-color: #912018; }
+
   @media print {
     .kd-sidebar, .kd-topbar, .kd-filters, .kd-bulk, .kd-pager { display: none !important; }
     .kd-main { margin: 0 !important; }

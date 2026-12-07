@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Drupal\kmfri_enterprise\Repository;
 
+use Drupal\Core\Cache\CacheBackendInterface;
+use Drupal\Core\Config\ConfigFactoryInterface;
+use Drupal\Core\Database\Database;
 use Drupal\Core\Extension\ModuleExtensionList;
 use Drupal\Core\Url;
 
@@ -15,8 +18,15 @@ use Drupal\Core\Url;
  * segments (`path`, e.g. "laboratory/biota/proximate"), service counts, the lowest
  * published tariff and, per item, how the service is obtained (`availability`:
  * online | partial | office | planned).
+ *
+ * When kmfri_services_db is reachable, the names, descriptions, fees and
+ * availability edited on the dashboard (catalogue_items, catalogue_nodes) are laid
+ * over the bundled file, so the catalogue structure stays fixed while its
+ * published content follows the database.
  */
 final class Catalogue {
+
+  private const OVERLAY_CID = 'kmfri_enterprise:catalogue_overlay';
 
   private ?array $data = NULL;
 
@@ -27,7 +37,19 @@ final class Catalogue {
    */
   private array $paths = [];
 
-  public function __construct(private readonly ModuleExtensionList $moduleList) {}
+  public function __construct(
+    private readonly ModuleExtensionList $moduleList,
+    private readonly ?CacheBackendInterface $cache = NULL,
+    private readonly ?ConfigFactoryInterface $configFactory = NULL,
+  ) {}
+
+  /**
+   * Forgets the catalogue loaded during this request (after an edit).
+   */
+  public function reset(): void {
+    $this->data = NULL;
+    $this->paths = [];
+  }
 
   public function divisions(): array {
     return $this->data()['divisions'];
@@ -377,11 +399,88 @@ final class Catalogue {
     if ($this->data === NULL) {
       $file = $this->moduleList->getPath('kmfri_enterprise') . '/data/catalogue.json';
       $this->data = json_decode((string) file_get_contents($file), TRUE, 512, JSON_THROW_ON_ERROR);
+      if ($overlay = $this->overlay()) {
+        foreach ($this->data['divisions'] as &$division) {
+          $this->applyOverlay($division, $overlay);
+        }
+        unset($division);
+      }
       foreach ($this->data['divisions'] as $division) {
         $this->indexNode($division, []);
       }
     }
     return $this->data;
+  }
+
+  /**
+   * Edited register rows and group texts from kmfri_services_db, or [] offline.
+   *
+   * @return array{items: array<int, array>, nodes: array<string, array>}|array{}
+   */
+  private function overlay(): array {
+    if (!$this->cache || !$this->configFactory) {
+      return [];
+    }
+    if ($hit = $this->cache->get(self::OVERLAY_CID)) {
+      return $hit->data;
+    }
+    $key = $this->configFactory->get('kmfri_enterprise.settings')->get('database_key') ?: 'kmfri_services';
+    $overlay = [];
+    $ttl = 900;
+    try {
+      if (Database::getConnectionInfo($key)) {
+        $db = Database::getConnection('default', $key);
+        $overlay = [
+          'items' => $db->query('SELECT register_no, name, blurb, fee_kes, fee_unit, fee_note, availability, priority FROM catalogue_items')->fetchAllAssoc('register_no', \PDO::FETCH_ASSOC),
+          'nodes' => $db->query('SELECT id, title, summary FROM catalogue_nodes')->fetchAllAssoc('id', \PDO::FETCH_ASSOC),
+        ];
+      }
+    }
+    catch (\Throwable) {
+      // Offline or tables missing: serve the bundled catalogue unchanged.
+      $overlay = [];
+      $ttl = 60;
+    }
+    $this->cache->set(self::OVERLAY_CID, $overlay, time() + $ttl, [HubRepository::CACHE_TAG]);
+    return $overlay;
+  }
+
+  /**
+   * Applies the overlay to a node and its subtree; returns the subtree's lowest fee.
+   */
+  private function applyOverlay(array &$node, array $overlay): ?float {
+    if ($row = $overlay['nodes'][$node['id']] ?? NULL) {
+      $node['title'] = $row['title'];
+      $node['summary'] = $row['summary'];
+    }
+    $fees = [];
+    foreach ($node['items'] as &$item) {
+      if ($row = $overlay['items'][$item['no']] ?? NULL) {
+        $item['name'] = $row['name'];
+        $item['blurb'] = $row['blurb'];
+        $item['fee_kes'] = $row['fee_kes'] === NULL ? NULL : (float) $row['fee_kes'];
+        $item['fee_unit'] = $row['fee_unit'];
+        $item['fee_note'] = $row['fee_note'];
+        $item['availability'] = $row['availability'];
+        $item['priority'] = $row['priority'];
+      }
+      if ($item['fee_kes'] !== NULL) {
+        $fees[] = (float) $item['fee_kes'];
+      }
+    }
+    unset($item);
+    foreach ($node['children'] as &$child) {
+      $low = $this->applyOverlay($child, $overlay);
+      if ($low !== NULL) {
+        $fees[] = $low;
+      }
+    }
+    unset($child);
+    $low = $fees ? min($fees) : NULL;
+    if (array_key_exists('from_kes', $node)) {
+      $node['from_kes'] = $low;
+    }
+    return $low;
   }
 
   private function indexNode(array $node, array $trail): void {

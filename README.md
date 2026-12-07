@@ -48,7 +48,42 @@ and responsive layout:
 | Catalogue | Database sync check (website catalogue vs `kmfri_services_db`), service areas, every catalogue service with its tariff, quotable tier and requests (searchable), standard rates, portfolios and stations; reload from the database |
 | Users | Account search and role / status filters, bulk block, unblock, add or remove roles |
 | Activity log | Inquiry workflow audit trail (kmfri_services_db) and hub/account events (Drupal dblog) |
-| Settings | Database connection key, quotation flood limits, links to related Drupal configuration |
+| Settings | Database connection keys, quotation flood limits, links to related Drupal configuration |
+| Website content | Add, edit and delete everything the public hub publishes from `kmfri_services_db` (see below) |
+| Site text | Edit the home page and laboratory pages text (`data/hub.yml`, `data/laboratories.yml`) |
+
+### Website content
+
+*Website content* (`/admin/kmfri/content`) manages every content table the public site and the
+services API read, with search, a parent filter, add / edit / delete and a link to the public page:
+
+| Section | Table(s) | Notes |
+| --- | --- | --- |
+| Service portfolios | `services` + pricing tiers, capabilities, client requirements, service centres | Tiers already quoted cannot be deleted (deactivate them) |
+| Catalogue register | `catalogue_items` | Edit name, description, fee, unit, availability; a fee change also updates the linked tier |
+| Catalogue groups | `catalogue_nodes` | Titles and summaries; web addresses are fixed |
+| Research centres | `research_stations` + facilities, services at the centre | A centre chosen on quotation requests cannot be deleted |
+| Research vessels, Marine datasets, Service charter, Service categories, Client feedback | one table each | |
+
+Saving republishes at once: the catalogue cache, pages and generated menu links are rebuilt and
+the change is written to the activity log. The catalogue structure still comes from
+`data/catalogue.json`; names, descriptions, fees and availability edited on the dashboard are laid
+over it while the database is reachable (`Catalogue::overlay()`).
+
+Edits go through a separate **editor account** (`kmfri_hub_editor`, connection key
+`kmfri_services_admin`) that may only `INSERT`/`UPDATE`/`DELETE` the content tables; the public site
+keeps its read-only account and inquiries still change only through the workflow procedure. Without
+that connection the content pages are read-only. To enable editing on an existing site, add the
+`kmfri_services_admin` entry from `drupal/settings.kmfri.example.php` to `settings.php`, then:
+
+```sh
+drush kmfri:editor-account --admin-user=root --admin-password=...   # no data is reset
+drush role:perm:add kmfri_hub_manager 'edit kmfri content'
+```
+
+*Site text* stores the edited YAML in the `kmfri_enterprise.content` configuration; the shipped files
+stay unchanged and *Restore shipped text* goes back to them. The YAML is validated and every
+top-level section must remain before it is saved.
 
 Status changes go through `sp_update_inquiry_status` (`sql/003_admin_workflow.sql`), which
 enforces the workflow *pending → under review → quote issued → invoice generated → paid →
@@ -60,6 +95,7 @@ transaction; the application account still has no direct write access to tables.
 | `access kmfri dashboard` | Hub viewer, Hub manager | Overview, inquiries (read-only), catalogue, activity log |
 | `manage kmfri inquiries` | Hub manager | Status changes and CSV export (client contact data) |
 | `administer users` (core) | — | The Users page |
+| `edit kmfri content` | Hub manager | Website content and Site text (add, edit, delete) |
 | `administer kmfri enterprise hub` | — | Settings and catalogue reload |
 
 The *Hub viewer* and *Hub manager* roles are installed with the module. Sites that installed
@@ -126,6 +162,8 @@ editors can reorder, rename or add links at *Structure › Menus › Main naviga
    drush kmfri:db-setup --admin-user=root --admin-password=...
    ```
    **This drops and recreates every table** — re-running it resets all inquiries to the seed data.
+   When settings.php also has the `kmfri_services_admin` connection, the content editor account
+   is created at the same time.
 
 The catalogue is cached for 15 minutes. After editing `kmfri_services_db` directly, run
 `drush kmfri:refresh` (or *Reload catalogue* on the settings page) to rebuild pages and

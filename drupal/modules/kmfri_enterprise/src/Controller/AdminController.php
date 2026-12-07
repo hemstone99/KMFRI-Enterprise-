@@ -19,6 +19,7 @@ use Drupal\kmfri_enterprise\Form\SettingsForm;
 use Drupal\kmfri_enterprise\Form\UserAdminForm;
 use Drupal\kmfri_enterprise\Repository\AdminRepository;
 use Drupal\kmfri_enterprise\Repository\Catalogue;
+use Drupal\kmfri_enterprise\Repository\ContentSchema;
 use Drupal\kmfri_enterprise\Repository\HubContent;
 use Drupal\kmfri_enterprise\Repository\HubRepository;
 use Drupal\user\RoleInterface;
@@ -31,7 +32,7 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 /**
  * Administration dashboard: overview, inquiries, catalogue, users, activity, settings.
  */
-final class AdminController extends ControllerBase {
+class AdminController extends ControllerBase {
 
   /**
    * Classes allowed when unserializing dblog placeholder values.
@@ -435,7 +436,7 @@ final class AdminController extends ControllerBase {
   /**
    * Wraps page content in the dashboard layout (sidebar, top bar, messages).
    */
-  private function shell(string $section, $title, array $content, $subtitle = NULL, array $actions = []): array {
+  protected function shell(string $section, $title, array $content, $subtitle = NULL, array $actions = []): array {
     $account = $this->currentUser();
     $pending = NULL;
     if ($this->hub->isLive()) {
@@ -459,6 +460,17 @@ final class AdminController extends ControllerBase {
         $nav[] = ['key' => $key, 'label' => $this->t($label), 'icon' => $icon, 'url' => $url->toString(), 'active' => $key === $section, 'badge' => $badge ?: NULL];
       }
     }
+    // Website content: one entry per editable section, plus the editorial text.
+    $contentNav = [];
+    if ($account->hasPermission('access kmfri dashboard')) {
+      $contentNav[] = ['key' => 'content', 'label' => $this->t('All content'), 'icon' => 'pencil-ruler', 'url' => Url::fromRoute('kmfri_enterprise.admin.content')->toString(), 'active' => $section === 'content'];
+      foreach (ContentSchema::sections() as $key => $def) {
+        $contentNav[] = ['key' => "content:$key", 'label' => $this->t($def['label']), 'icon' => $def['icon'], 'url' => Url::fromRoute('kmfri_enterprise.admin.content_list', ['type' => $key])->toString(), 'active' => $section === "content:$key"];
+      }
+      if ($account->hasPermission('edit kmfri content')) {
+        $contentNav[] = ['key' => 'site_content', 'label' => $this->t('Site text'), 'icon' => 'file-text', 'url' => Url::fromRoute('kmfri_enterprise.admin.site_content')->toString(), 'active' => $section === 'site_content'];
+      }
+    }
     $roles = array_map(
       fn (RoleInterface $r) => $r->label(),
       $this->entityTypeManager()->getStorage('user_role')->loadMultiple(array_diff($account->getRoles(), [RoleInterface::AUTHENTICATED_ID]))
@@ -466,6 +478,7 @@ final class AdminController extends ControllerBase {
     $name = $account->getDisplayName();
     return [
       '#theme' => 'kmfri_enterprise_admin',
+      '#title' => $title,
       '#section' => $section,
       '#page_title' => $title,
       '#subtitle' => $subtitle,
@@ -473,6 +486,7 @@ final class AdminController extends ControllerBase {
       '#content' => $content,
       '#messages' => ['#type' => 'status_messages'],
       '#nav' => $nav,
+      '#content_nav' => $contentNav,
       '#pending' => $pending,
       '#user' => [
         'name' => $name,
@@ -496,7 +510,7 @@ final class AdminController extends ControllerBase {
   /**
    * Dashboard page shown instead of database-backed content while kmfri_services_db is down.
    */
-  private function offline(string $section, string $title): ?array {
+  protected function offline(string $section, string $title): ?array {
     if ($this->hub->isLive()) {
       return NULL;
     }
@@ -506,7 +520,7 @@ final class AdminController extends ControllerBase {
     ]);
   }
 
-  private function action(string $label, Url $url, string $icon, string $style): array {
+  protected function action(string $label, Url $url, string $icon, string $style): array {
     return ['label' => $this->t($label), 'url' => $url->toString(), 'icon' => $icon, 'style' => $style];
   }
 

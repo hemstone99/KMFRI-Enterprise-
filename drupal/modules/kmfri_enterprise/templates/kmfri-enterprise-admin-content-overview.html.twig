@@ -1,0 +1,49 @@
+{#
+/**
+ * @file
+ * Website content overview: every editable section with its record count.
+ *
+ * Variables:
+ * - sections: {label, icon, description, count, url, children: [{label, count, url}]}
+ * - site_text: [{label, url, custom}]
+ * - can_edit: whether the user may edit content.
+ * - can_write: whether the editor database connection is configured.
+ */
+#}
+{% if can_edit and not can_write %}
+  <div class="kd-card mb-4" role="status">
+    <p class="text-sm text-ink"><strong>{{ 'Content is read-only.'|t }}</strong> {{ 'settings.php has no editor connection for kmfri_services_db, so changes cannot be saved. Add the kmfri_services_admin connection (see the module README) to enable editing.'|t }}</p>
+  </div>
+{% endif %}
+
+<div class="kd-grid kd-grid--split">
+  {% for s in sections %}
+    <section class="kd-card kd-content-card">
+      <div class="kd-card__head">
+        <h2 class="kd-card__title flex items-center gap-2">{{ kmfri_icon(s.icon, 'w-5 h-5 text-ocean-600') }} <a href="{{ s.url }}">{{ s.label }}</a></h2>
+        <span class="kd-mini__value">{{ s.count ?? '—' }}</span>
+      </div>
+      <p class="text-sm text-muted mb-3">{{ s.description }}</p>
+      <ul class="space-y-1">
+        <li><a href="{{ s.url }}" class="kd-linkrow">{{ can_edit ? 'Manage'|t : 'View'|t }} {{ s.label|lower }} {{ kmfri_icon('chevron-right', 'w-4 h-4') }}</a></li>
+        {% for c in s.children %}
+          <li><a href="{{ c.url }}" class="kd-linkrow">{{ c.label }} <span class="text-subtle">({{ c.count ?? '—' }})</span> {{ kmfri_icon('chevron-right', 'w-4 h-4') }}</a></li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endfor %}
+
+  {% if site_text %}
+    <section class="kd-card kd-content-card">
+      <div class="kd-card__head">
+        <h2 class="kd-card__title flex items-center gap-2">{{ kmfri_icon('file-text', 'w-5 h-5 text-ocean-600') }} {{ 'Site text'|t }}</h2>
+      </div>
+      <p class="text-sm text-muted mb-3">{{ 'Hero slides, home page sections, audiences, contacts and the laboratory services pages.'|t }}</p>
+      <ul class="space-y-1">
+        {% for t in site_text %}
+          <li><a href="{{ t.url }}" class="kd-linkrow">{{ t.label }}{% if t.custom %} <span class="text-subtle">({{ 'edited'|t }})</span>{% endif %} {{ kmfri_icon('chevron-right', 'w-4 h-4') }}</a></li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+</div>

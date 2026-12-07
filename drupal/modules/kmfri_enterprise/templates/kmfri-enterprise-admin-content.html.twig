@@ -1,0 +1,90 @@
+{#
+/**
+ * @file
+ * Website content list: search, parent filter, rows with edit / delete.
+ *
+ * Variables:
+ * - def: {key, label, singular, searchable, has_parent}
+ * - columns: column => {label, numeric}
+ * - rows: {cells: column => text, edit_url, delete_url}
+ * - total, filters {q, parent}, parent {id, label, entity, url}, parent_options
+ * - pager, can_add, can_edit, list_url
+ */
+#}
+{% import '@kmfri_enterprise/partials/admin.html.twig' as kd %}
+{% set filtered = filters.q or filters.parent %}
+
+<section class="kd-card kd-card--flush">
+  {% if def.searchable or def.has_parent %}
+    <form class="kd-filters" method="get" action="{{ list_url }}" aria-label="{{ 'Filter @label'|t({'@label': def.label}) }}">
+      {% if def.searchable %}
+        <div class="kd-filters__field kd-filters__field--grow">
+          <label for="c-q" class="kd-filters__label">{{ 'Search'|t }}</label>
+          <input id="c-q" type="search" name="q" value="{{ filters.q }}" class="k-input" placeholder="{{ 'Search @label'|t({'@label': def.label|lower}) }}">
+        </div>
+      {% endif %}
+      {% if def.has_parent and parent_options %}
+        <div class="kd-filters__field kd-filters__field--grow">
+          <label for="c-parent" class="kd-filters__label">{{ 'Belongs to'|t }}</label>
+          <select id="c-parent" name="parent" class="k-input">
+            <option value="">{{ 'All'|t }}</option>
+            {% for id, label in parent_options %}
+              <option value="{{ id }}"{% if filters.parent == id %} selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      {% endif %}
+      <div class="kd-filters__actions">
+        <button type="submit" class="btn btn-primary btn-sm">{{ kmfri_icon('funnel') }} {{ 'Apply'|t }}</button>
+        {% if filtered %}<a href="{{ list_url }}" class="btn btn-outline btn-sm">{{ 'Reset'|t }}</a>{% endif %}
+      </div>
+    </form>
+  {% endif %}
+
+  <div class="kd-tablebar">
+    <p class="text-sm text-muted" aria-live="polite">
+      <strong class="text-navy-800">{{ total }}</strong> {{ total == 1 ? def.singular : def.label|lower }}{% if filtered %} {{ 'match these filters'|t }}{% endif %}
+    </p>
+    {% if parent and parent.url %}
+      <a href="{{ parent.url }}" class="btn btn-outline btn-sm">{{ kmfri_icon('arrow-left') }} {{ 'Back to @name'|t({'@name': parent.label}) }}</a>
+    {% endif %}
+  </div>
+
+  {% if rows %}
+    <div class="kd-table-wrap">
+      <table class="kd-table">
+        <caption class="sr-only">{{ def.label }}</caption>
+        <thead>
+          <tr>
+            {% for column, c in columns %}
+              <th scope="col"{% if c.numeric %} class="text-right"{% endif %}>{{ c.label }}</th>
+            {% endfor %}
+            {% if can_edit %}<th scope="col" class="text-right"><span class="sr-only">{{ 'Actions'|t }}</span></th>{% endif %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in rows %}
+            <tr>
+              {% for column, c in columns %}
+                {% if loop.first and r.edit_url %}
+                  <td{% if c.numeric %} class="text-right k-num text-sm!"{% endif %}><a href="{{ r.edit_url }}" class="kd-ref">{{ r.cells[column] }}</a></td>
+                {% else %}
+                  <td class="{{ c.numeric ? 'text-right k-num text-sm! whitespace-nowrap' : 'text-sm text-ink' }}">{{ r.cells[column] }}</td>
+                {% endif %}
+              {% endfor %}
+              {% if can_edit %}
+                <td class="text-right whitespace-nowrap">
+                  {% if r.edit_url %}<a href="{{ r.edit_url }}" class="btn btn-outline btn-sm">{{ 'Edit'|t }}</a>{% endif %}
+                  {% if r.delete_url %}<a href="{{ r.delete_url }}" class="kd-icon-btn" aria-label="{{ 'Delete'|t }}" title="{{ 'Delete'|t }}">{{ kmfri_icon('trash-2', 'w-4 h-4') }}</a>{% endif %}
+                </td>
+              {% endif %}
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="kd-pager">{{ pager }}</div>
+  {% else %}
+    {{ kd.empty(filtered ? 'Nothing matches these filters'|t : 'Nothing here yet'|t, can_add ? 'Use the Add button to create the first entry.'|t : '') }}
+  {% endif %}
+</section>

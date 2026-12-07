@@ -1,3 +1,4 @@
 database_key: kmfri_services
+editor_database_key: kmfri_services_admin
 flood_limit: 10
 flood_window: 600

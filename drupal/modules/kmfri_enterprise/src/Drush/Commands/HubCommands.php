@@ -8,6 +8,7 @@ use Drupal\Core\Cache\Cache;
 use Drupal\Core\Database\Database;
 use Drupal\Core\Extension\ModuleExtensionList;
 use Drupal\Core\Menu\MenuLinkManagerInterface;
+use Drupal\kmfri_enterprise\Repository\ContentSchema;
 use Drupal\kmfri_enterprise\Repository\HubRepository;
 use Drush\Attributes as CLI;
 use Drush\Commands\DrushCommands;
@@ -101,6 +102,7 @@ final class HubCommands extends DrushCommands {
     }
     $admin->exec('FLUSH PRIVILEGES');
     $this->logger()->success(sprintf('Application account %s: SELECT + EXECUTE on %s.', $info['username'], $info['database']));
+    $this->grantEditor($admin, $info['database']);
 
     $counts = $admin->query("SELECT
         (SELECT COUNT(*) FROM $db.services) AS services,
@@ -110,6 +112,68 @@ final class HubCommands extends DrushCommands {
         (SELECT COUNT(*) FROM $db.service_inquiries) AS inquiries")->fetch(\PDO::FETCH_ASSOC);
     $this->logger()->success('Seeded: ' . http_build_query($counts, '', ', '));
     $this->refresh();
+  }
+
+  /**
+   * Creates (or updates) the content editor account without touching any data.
+   *
+   * Uses the editor connection in settings.php (default key kmfri_services_admin)
+   * for the account name and password, and grants it SELECT on kmfri_services_db
+   * plus INSERT, UPDATE and DELETE on the content tables only.
+   */
+  #[CLI\Command(name: 'kmfri:editor-account')]
+  #[CLI\Option(name: 'admin-user', description: 'MySQL/MariaDB account with CREATE USER and GRANT privileges.')]
+  #[CLI\Option(name: 'admin-password', description: 'Password for the admin account (default: empty).')]
+  #[CLI\Usage(name: 'drush kmfri:editor-account --admin-user=root', description: 'Enable content editing on the dashboard.')]
+  public function editorAccount(array $options = ['admin-user' => 'root', 'admin-password' => '']): void {
+    $key = \Drupal::config('kmfri_enterprise.settings')->get('database_key') ?: 'kmfri_services';
+    $info = Database::getConnectionInfo($key)['default'] ?? NULL;
+    if (!$info) {
+      throw new \RuntimeException("Add a \$databases['$key'] entry to settings.php first (see README).");
+    }
+    $admin = new \PDO(
+      sprintf('mysql:host=%s;port=%d;charset=utf8mb4', $info['host'], $info['port'] ?? 3306),
+      $options['admin-user'],
+      $options['admin-password'],
+      [\PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION],
+    );
+    if (!$this->grantEditor($admin, $info['database'])) {
+      throw new \RuntimeException("Add the editor connection to settings.php first: \$databases['kmfri_services_admin'] (see drupal/settings.kmfri.example.php).");
+    }
+    $this->refresh();
+  }
+
+  /**
+   * Provisions the editor account when its connection is configured.
+   *
+   * @return bool
+   *   FALSE when settings.php declares no editor connection.
+   */
+  private function grantEditor(\PDO $admin, string $database): bool {
+    $key = \Drupal::config('kmfri_enterprise.settings')->get('editor_database_key') ?: 'kmfri_services_admin';
+    $info = Database::getConnectionInfo($key)['default'] ?? NULL;
+    if (!$info) {
+      $this->logger()->notice("No \$databases['$key'] connection: dashboard content editing stays read-only.");
+      return FALSE;
+    }
+    if (empty($info['password'])) {
+      throw new \RuntimeException("Set a password for the editor account in \$databases['$key'].");
+    }
+    $db = '`' . str_replace('`', '``', $database) . '`';
+    $tables = array_unique(array_column(ContentSchema::ENTITIES, 'table'));
+    foreach (['localhost', '127.0.0.1'] as $host) {
+      $account = $admin->quote($info['username']) . '@' . $admin->quote($host);
+      $password = $admin->quote($info['password']);
+      $admin->exec("CREATE USER IF NOT EXISTS $account IDENTIFIED BY $password");
+      $admin->exec("ALTER USER $account IDENTIFIED BY $password");
+      $admin->exec("GRANT SELECT ON $db.* TO $account");
+      foreach ($tables as $table) {
+        $admin->exec("GRANT INSERT, UPDATE, DELETE ON $db.`$table` TO $account");
+      }
+    }
+    $admin->exec('FLUSH PRIVILEGES');
+    $this->logger()->success(sprintf('Editor account %s: SELECT on %s; INSERT, UPDATE, DELETE on %d content tables.', $info['username'], $database, count($tables)));
+    return TRUE;
   }
 
   /**

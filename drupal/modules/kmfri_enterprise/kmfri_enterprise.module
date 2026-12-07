@@ -111,6 +111,7 @@ function kmfri_enterprise_theme(): array {
         'content' => NULL,
         'messages' => NULL,
         'nav' => [],
+        'content_nav' => [],
         'pending' => NULL,
         'user' => [],
         'search_url' => NULL,
@@ -201,6 +202,27 @@ function kmfri_enterprise_theme(): array {
     ],
     'kmfri_enterprise_admin_settings' => [
       'variables' => ['form' => NULL, 'links' => []],
+    ],
+    'kmfri_enterprise_admin_content_overview' => [
+      'variables' => ['sections' => [], 'site_text' => [], 'can_edit' => FALSE, 'can_write' => FALSE],
+    ],
+    'kmfri_enterprise_admin_content' => [
+      'variables' => [
+        'def' => [],
+        'columns' => [],
+        'rows' => [],
+        'total' => 0,
+        'filters' => [],
+        'parent' => NULL,
+        'parent_options' => [],
+        'pager' => NULL,
+        'can_add' => FALSE,
+        'can_edit' => FALSE,
+        'list_url' => NULL,
+      ],
+    ],
+    'kmfri_enterprise_admin_content_form' => [
+      'variables' => ['form' => NULL, 'related' => [], 'notes' => [], 'public_url' => NULL],
     ],
     'kmfri_enterprise_admin_offline' => [
       'variables' => ['settings_url' => NULL],
