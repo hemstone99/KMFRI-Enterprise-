@@ -15,7 +15,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import mysql from 'mysql2/promise';
-import { config } from './db';
+import { config, ssl } from './db.js';
 
 /** Split a MySQL script into statements, honouring DELIMITER, quotes and comments. */
 export function splitSql(script: string): string[] {
@@ -98,6 +98,7 @@ async function main() {
     port: config.port,
     user: adminUser,
     password: adminPassword,
+    ssl,
     charset: 'utf8mb4',
   });
   const [[ver]] = (await admin.query('SELECT VERSION() AS v')) as any;
@@ -121,7 +122,12 @@ async function main() {
   // Least-privilege application account
   if (!config.password) throw new Error('Set DB_PASSWORD (application account password) in .env.local');
   const db = config.database;
-  const appHosts = ['localhost', '127.0.0.1'];
+  // Hosts the application account may connect from. Locally that is this machine; for a
+  // hosted database reached from Vercel, set DB_APP_HOSTS=% (any host; password + TLS).
+  const appHosts = (process.env.DB_APP_HOSTS ?? 'localhost,127.0.0.1')
+    .split(',')
+    .map((h) => h.trim())
+    .filter(Boolean);
   for (const host of appHosts) {
     const acct = `${mysql.escape(config.user)}@${mysql.escape(host)}`;
     await admin.query(`CREATE USER IF NOT EXISTS ${acct} IDENTIFIED BY ${mysql.escape(config.password)}`);
@@ -131,7 +137,8 @@ async function main() {
     await admin.query(`GRANT EXECUTE ON PROCEDURE \`${db}\`.sp_get_service_full_details TO ${acct}`);
     await admin.query(`GRANT EXECUTE ON PROCEDURE \`${db}\`.sp_update_inquiry_status TO ${acct}`);
   }
-  await admin.query('FLUSH PRIVILEGES');
+  // Not required after CREATE USER/GRANT, and managed hosts often withhold RELOAD.
+  await admin.query('FLUSH PRIVILEGES').catch(() => {});
   console.log(`  ✓ application account ${config.user} (SELECT + EXECUTE on ${db})`);
 
   const [counts] = (await admin.query(

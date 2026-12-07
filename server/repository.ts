@@ -3,8 +3,8 @@
  * renders (src/types/index.ts).
  */
 import type { RowDataPacket } from 'mysql2/promise';
-import { pool } from './db';
-import { EXTERNAL_SERVICE_SLUGS } from '../src/data/externalServices';
+import { pool } from './db.js';
+import { EXTERNAL_SERVICE_SLUGS } from '../src/data/externalServices.js';
 import type { ServiceItem, ResearchStation, CharterEntry, VesselSpec, DatasetEntry } from '../src/types';
 
 // service_categories.slug -> site category key (drives icons & directory filters)
