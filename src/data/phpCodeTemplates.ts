@@ -171,14 +171,14 @@ INSERT INTO service_categories (id, name, slug, description, icon, display_order
 
 -- Seed Research Stations
 INSERT INTO research_stations (id, name, code, location, county, head_of_station, contact_email, contact_phone, latitude, longitude) VALUES
-(1, 'Mombasa Headquarters & Marine Centre', 'KMFRI-MBA', 'English Point, Mkomani, Mombasa', 'Mombasa', 'Prof. James Njiru, PhD', 'director@kmfri.go.ke', '+254 41 475151', -4.0531, 39.6806),
-(2, 'Kisumu Centre (Freshwater Systems)', 'KMFRI-KSM', 'Off Airport Road, Kisumu', 'Kisumu', 'Dr. Christopher Aura, PhD', 'kisumu@kmfri.go.ke', '+254 57 2021461', -0.1022, 34.7617),
-(3, 'Naivasha Centre (Rift Valley Lakes)', 'KMFRI-NVS', 'South Lake Road, Naivasha', 'Nakuru', 'Dr. Edna Waithaka', 'naivasha@kmfri.go.ke', '+254 50 2020277', -0.7172, 36.4310),
-(4, 'Shimoni Mariculture Centre', 'KMFRI-SHM', 'Shimoni Peninsula', 'Kwale', 'Dr. David Mirera, PhD', 'shimoni@kmfri.go.ke', '+254 722 123456', -4.6478, 39.3822),
-(5, 'Kegati Aquaculture Centre', 'KMFRI-KGT', 'Kegati, Kisii', 'Kisii', 'Dr. Paul Orina, PhD', 'kegati@kmfri.go.ke', '+254 58 30123', -0.6817, 34.7891),
-(6, 'Sangoro Aquaculture Research Station', 'KMFRI-SNG', 'Pap-Onditi, Nyakach', 'Kisumu', 'Dr. Kevin Obiero, PhD', 'sangoro@kmfri.go.ke', '+254 57 2023900', -0.3475, 34.9312),
-(7, 'Baringo Station (ASAL Lakes)', 'KMFRI-BRG', 'Kampi ya Samaki, Lake Baringo', 'Baringo', 'Cyrus Kilonzi', 'baringo@kmfri.go.ke', '+254 53 2031122', 0.6225, 36.0125),
-(8, 'Turkana Station (Desert Lake)', 'KMFRI-TRK', 'Kalokol, Lake Turkana', 'Turkana', 'James Last Keyombe', 'turkana@kmfri.go.ke', '+254 54 21233', 3.5292, 35.8450);
+(1, 'Mombasa Headquarters & Marine Centre', 'KMFRI-MBA', 'English Point, Mkomani, Mombasa', 'Mombasa', 'Dr. Paul Orina, PhD', 'director@kmfri.go.ke', '+254 41 475151', -4.0531, 39.6806),
+(2, 'Kisumu Centre (Freshwater Systems)', 'KMFRI-KSM', 'Off Airport Road, Kisumu', 'Kisumu', 'Dr. Chrispin Nyamwea', 'kisumu@kmfri.go.ke', '+254 57 2021461', -0.1022, 34.7617),
+(3, 'Naivasha Centre (Rift Valley Lakes)', 'KMFRI-NVS', 'South Lake Road, Naivasha', 'Nakuru', 'Ms. Edna Waithaka', 'naivasha@kmfri.go.ke', '+254 50 2020277', -0.7172, 36.4310),
+(4, 'Shimoni Mariculture Centre', 'KMFRI-SHM', 'Shimoni Peninsula', 'Kwale', 'Dr. Elisha Mrabu', 'shimoni@kmfri.go.ke', '+254 722 123456', -4.6478, 39.3822),
+(5, 'Kegati Aquaculture Centre', 'KMFRI-KGT', 'Kegati, Kisii', 'Kisii', 'Dr. George Morara', 'kegati@kmfri.go.ke', '+254 58 30123', -0.6817, 34.7891),
+(6, 'Sangoro Aquaculture Research Station', 'KMFRI-SNG', 'Pap-Onditi, Nyakach', 'Kisumu', 'Dr. Kevin Obiero', 'sangoro@kmfri.go.ke', '+254 57 2023900', -0.3475, 34.9312),
+(7, 'Baringo Station (ASAL Lakes)', 'KMFRI-BRG', 'Kampi ya Samaki, Lake Baringo', 'Baringo', 'Dr. Kobingi Nyakeya', 'baringo@kmfri.go.ke', '+254 53 2031122', 0.6225, 36.0125),
+(8, 'Turkana Station (Desert Lake)', 'KMFRI-TRK', 'Kalokol, Lake Turkana', 'Turkana', 'Mr. Maurice Obiero', 'turkana@kmfri.go.ke', '+254 54 21233', 3.5292, 35.8450);
 
 -- Seed Core Services (Matching PDF)
 INSERT INTO services (id, category_id, code, title, slug, short_description, full_overview, remarks, turnaround_time, iso_standard, contact_officer_title, contact_email, contact_phone, status, display_order) VALUES

@@ -295,14 +295,14 @@ INSERT INTO service_categories (id, name, slug, description, icon, display_order
 
 -- Seed Research Stations
 INSERT INTO research_stations (id, name, code, station_type, location, county, head_of_station, head_title, contact_email, contact_phone, latitude, longitude) VALUES
-(1, 'Mombasa Headquarters & Marine Centre', 'KMFRI-MBA', 'headquarters', 'English Point, Mkomani, Mombasa', 'Mombasa', 'Prof. James Njiru, PhD', 'Director General & CEO', 'director@kmfri.go.ke', '+254 (0) 41 475151', -4.0531000, 39.6806000),
-(2, 'Kisumu Centre (Freshwater Systems)', 'KMFRI-KSM', 'freshwater_centre', 'Off Airport Road, Kisumu', 'Kisumu', 'Dr. Christopher Aura, PhD', 'Centre Director', 'kisumu@kmfri.go.ke', '+254 (0) 57 2021461', -0.1022000, 34.7617000),
-(3, 'Naivasha Centre (Rift Valley Lakes)', 'KMFRI-NVS', 'freshwater_centre', 'South Lake Road, Naivasha', 'Nakuru', 'Dr. Edna Waithaka', 'Centre Director', 'naivasha@kmfri.go.ke', '+254 (0) 50 2020277', -0.7172000, 36.4310000),
-(4, 'Shimoni Mariculture Centre', 'KMFRI-SHM', 'mariculture_station', 'Shimoni Peninsula, Wasini Channel', 'Kwale', 'Dr. David Mirera, PhD', 'Senior Mariculture Scientist', 'shimoni@kmfri.go.ke', '+254 (0) 722 123456', -4.6478000, 39.3822000),
-(5, 'Kegati Aquaculture Centre', 'KMFRI-KGT', 'aquaculture_station', 'Kegati, Kisii', 'Kisii', 'Dr. Paul Orina, PhD', 'Aquaculture Specialist', 'kegati@kmfri.go.ke', '+254 (0) 58 3012300', -0.6817000, 34.7891000),
-(6, 'Sangoro Aquaculture Research Station', 'KMFRI-SNG', 'aquaculture_station', 'Pap-Onditi, Nyakach', 'Kisumu', 'Dr. Kevin Obiero, PhD', 'Senior Research Scientist', 'sangoro@kmfri.go.ke', '+254 (0) 57 2023900', -0.3475000, 34.9312000),
-(7, 'Baringo Station (ASAL Lakes)', 'KMFRI-BRG', 'sub_station', 'Kampi ya Samaki, Lake Baringo', 'Baringo', 'Cyrus Kilonzi', 'Station Coordinator', 'baringo@kmfri.go.ke', '+254 (0) 53 2031122', 0.6225000, 36.0125000),
-(8, 'Turkana Station (Desert Lake)', 'KMFRI-TRK', 'sub_station', 'Kalokol, Lake Turkana', 'Turkana', 'James Last Keyombe', 'Station Coordinator', 'turkana@kmfri.go.ke', '+254 (0) 54 2123300', 3.5292000, 35.8450000);
+(1, 'Mombasa Headquarters & Marine Centre', 'KMFRI-MBA', 'headquarters', 'English Point, Mkomani, Mombasa', 'Mombasa', 'Dr. Paul Orina, PhD', 'Director General & CEO', 'director@kmfri.go.ke', '+254 (0) 41 475151', -4.0531000, 39.6806000),
+(2, 'Kisumu Centre (Freshwater Systems)', 'KMFRI-KSM', 'freshwater_centre', 'Off Airport Road, Kisumu', 'Kisumu', 'Dr. Chrispin Nyamwea', 'Station Coordinator', 'kisumu@kmfri.go.ke', '+254 (0) 57 2021461', -0.1022000, 34.7617000),
+(3, 'Naivasha Centre (Rift Valley Lakes)', 'KMFRI-NVS', 'freshwater_centre', 'South Lake Road, Naivasha', 'Nakuru', 'Ms. Edna Waithaka', 'Station Coordinator', 'naivasha@kmfri.go.ke', '+254 (0) 50 2020277', -0.7172000, 36.4310000),
+(4, 'Shimoni Mariculture Centre', 'KMFRI-SHM', 'mariculture_station', 'Shimoni Peninsula, Wasini Channel', 'Kwale', 'Dr. Elisha Mrabu', 'Station Coordinator', 'shimoni@kmfri.go.ke', '+254 (0) 722 123456', -4.6478000, 39.3822000),
+(5, 'Kegati Aquaculture Centre', 'KMFRI-KGT', 'aquaculture_station', 'Kegati, Kisii', 'Kisii', 'Dr. George Morara', 'Station Coordinator', 'kegati@kmfri.go.ke', '+254 (0) 58 3012300', -0.6817000, 34.7891000),
+(6, 'Sangoro Aquaculture Research Station', 'KMFRI-SNG', 'aquaculture_station', 'Pap-Onditi, Nyakach', 'Kisumu', 'Dr. Kevin Obiero', 'Station Coordinator', 'sangoro@kmfri.go.ke', '+254 (0) 57 2023900', -0.3475000, 34.9312000),
+(7, 'Baringo Station (ASAL Lakes)', 'KMFRI-BRG', 'sub_station', 'Kampi ya Samaki, Lake Baringo', 'Baringo', 'Dr. Kobingi Nyakeya', 'Station Coordinator', 'baringo@kmfri.go.ke', '+254 (0) 53 2031122', 0.6225000, 36.0125000),
+(8, 'Turkana Station (Desert Lake)', 'KMFRI-TRK', 'sub_station', 'Kalokol, Lake Turkana', 'Turkana', 'Mr. Maurice Obiero', 'Station Coordinator', 'turkana@kmfri.go.ke', '+254 (0) 54 2123300', 3.5292000, 35.8450000);
 
 -- Seed Station Facilities
 INSERT INTO station_facilities (station_id, facility_name, facility_type, accreditation_details, capacity_description) VALUES

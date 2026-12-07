@@ -6,10 +6,15 @@ It publishes the commercial service catalogue, tariffs, research stations and
 laboratory services, and records quotation requests in the MySQL/MariaDB database
 `kmfri_services_db`.
 
+## User documentation
+
+- [User interface presentation](docs/kmfri-enterprise-services-hub-ui-presentation.pdf) — visual tour of the public pages and Drupal staff dashboard.
+- [User guide](docs/kmfri-enterprise-services-hub-user-guide.pdf) — visitor, quotation and staff workflows.
+
 | Path | Purpose |
 | --- | --- |
 | `drupal/modules/kmfri_enterprise/` | Module: routes, controllers, Twig templates, quotation form, header/footer blocks, main-menu links, JSON API, Drush commands |
-| `drupal/modules/kmfri_enterprise/sql/` | `001_kmfri_services_db.sql` (schema, seed data, views, stored procedures), `002_hub_display_content.sql` (station descriptions, service photos), `003_admin_workflow.sql` (inquiry status procedure), `004_service_catalogue.sql` (the Service Catalogue as tables — generated, see *Rebuilding the assets*) and `005_catalogue_tariffs.sql` (catalogue tariffs as pricing tiers, charter fee summaries, `v_catalogue_tariffs`) |
+| `drupal/modules/kmfri_enterprise/sql/` | `001_kmfri_services_db.sql` (schema, seed data, views, stored procedures), `002_hub_display_content.sql` (station descriptions, service photos), `003_admin_workflow.sql` (inquiry status procedure), `004_service_catalogue.sql` (the Service Catalogue as tables — generated, see *Rebuilding the assets*), `005_catalogue_tariffs.sql` (catalogue tariffs as pricing tiers, charter fee summaries, `v_catalogue_tariffs`) and `006_station_lead_updates.sql` (non-destructive station leadership updates) |
 | `drupal/modules/kmfri_enterprise/data/` | `catalogue.json` (the Service Catalogue — generated, see *Rebuilding the assets*), editorial content `hub.yml` (hero slides, homepage sections, contacts), `laboratories.yml` (Laboratory Services, from kmfri.go.ke), `fallback.yml` (read-only portfolio data if the database is down) |
 | `drupal/themes/kmfri_hub/` | Theme: page layout, block placements, logo |
 | `drupal/build/` | Asset build (CSS + icon sprite); outputs are committed |
@@ -62,6 +67,10 @@ the module before the dashboard existed get them with
 `drush php:eval "\Drupal::service('config.installer')->installDefaultConfig('module', 'kmfri_enterprise');"`
 and apply the new procedure by re-running `drush kmfri:db-setup` (resets data) or by running
 `sql/003_admin_workflow.sql` as an admin and granting `EXECUTE` on it to `kmfri_hub`.
+
+Station coordinator names were checked against [KMFRI Research Stations](https://kmfri.go.ke/stations).
+To update an existing `kmfri_services_db` without resetting inquiries, run
+`drupal/modules/kmfri_enterprise/sql/006_station_lead_updates.sql` against that database.
 
 ## Tariffs and search
 

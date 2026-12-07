@@ -63,7 +63,7 @@
         <h3 class="k-tag">{{ 'Contact the station'|t }}</h3>
         <p class="flex items-start gap-2.5">
           {{ kmfri_icon('user', 'w-4 h-4 text-teal-700 shrink-0 mt-0.5') }}
-          <span><span class="block text-xs text-subtle">{{ 'Head of station'|t }}</span><span class="font-semibold text-navy-800">{{ station.head_of_station }}</span></span>
+          <span><span class="block text-xs text-subtle">{{ 'Station lead'|t }}</span><span class="font-semibold text-navy-800">{{ station.head_of_station }}</span></span>
         </p>
         <a href="tel:{{ station.tel }}" class="flex items-center gap-2.5 text-ink hover:text-navy-600">{{ kmfri_icon('phone', 'w-4 h-4 text-teal-700 shrink-0') }} {{ station.phone }}</a>
         <a href="mailto:{{ station.contact_email }}" class="flex items-center gap-2.5 text-navy-600 font-medium hover:underline break-all">{{ kmfri_icon('mail', 'w-4 h-4 text-teal-700 shrink-0') }} {{ station.contact_email }}</a>

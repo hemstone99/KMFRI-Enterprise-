@@ -630,7 +630,7 @@ stations:
       - 'Educational Visits'
     contact_email: director@kmfri.go.ke
     phone: '+254 (0) 41 475151/4'
-    head_of_station: 'Prof. James Njiru, PhD (Director General)'
+    head_of_station: 'Dr. Paul Orina, PhD (Director General)'
     coordinates:
       lat: -4.0531
       lng: 39.6806
@@ -654,7 +654,7 @@ stations:
       - 'Conference & Meeting Facilities'
     contact_email: kisumu@kmfri.go.ke
     phone: '+254 57 2021461'
-    head_of_station: 'Dr. Christopher Aura, PhD (Centre Director)'
+    head_of_station: 'Dr. Chrispin Nyamwea (Station Coordinator)'
     coordinates:
       lat: -0.1022
       lng: 34.7617
@@ -677,7 +677,7 @@ stations:
       - 'Educational Visits'
     contact_email: naivasha@kmfri.go.ke
     phone: '+254 50 2020277'
-    head_of_station: 'Dr. Edna Waithaka (Centre Director)'
+    head_of_station: 'Ms. Edna Waithaka (Station Coordinator)'
     coordinates:
       lat: -0.7172
       lng: 36.431
@@ -699,7 +699,7 @@ stations:
       - 'Educational Visits'
     contact_email: shimoni@kmfri.go.ke
     phone: '+254 722 123456'
-    head_of_station: 'Dr. David Mirera, PhD (Mariculture Coordinator)'
+    head_of_station: 'Dr. Elisha Mrabu (Station Coordinator)'
     coordinates:
       lat: -4.6478
       lng: 39.3822
@@ -720,7 +720,7 @@ stations:
       - 'Student Attachment & Internship Services'
     contact_email: kegati@kmfri.go.ke
     phone: '+254 58 30123'
-    head_of_station: 'Paul Orina, PhD (Senior Aquaculture Scientist)'
+    head_of_station: 'Dr. George Morara (Station Coordinator)'
     coordinates:
       lat: -0.6817
       lng: 34.7891
@@ -740,7 +740,7 @@ stations:
       - 'Student Attachment & Internship Services'
     contact_email: sangoro@kmfri.go.ke
     phone: '+254 57 2023900'
-    head_of_station: 'Kevin Obiero, PhD (Station Head)'
+    head_of_station: 'Dr. Kevin Obiero (Station Coordinator)'
     coordinates:
       lat: -0.3475
       lng: 34.9312
@@ -761,7 +761,7 @@ stations:
       - 'Technical Consultancy Services'
     contact_email: baringo@kmfri.go.ke
     phone: '+254 53 2031122'
-    head_of_station: 'Cyrus Kilonzi (Station Coordinator)'
+    head_of_station: 'Dr. Kobingi Nyakeya (Station Coordinator)'
     coordinates:
       lat: 0.6225
       lng: 36.0125
@@ -782,7 +782,7 @@ stations:
       - 'Technical Consultancy Services'
     contact_email: turkana@kmfri.go.ke
     phone: '+254 54 21233'
-    head_of_station: 'James Last Keyombe (Station Head)'
+    head_of_station: 'Mr. Maurice Obiero (Station Coordinator)'
     coordinates:
       lat: 3.5292
       lng: 35.845

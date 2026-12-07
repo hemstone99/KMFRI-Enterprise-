@@ -19,7 +19,7 @@ export const KMFRI_STATIONS: ResearchStation[] = [
     ],
     contactEmail: 'director@kmfri.go.ke',
     phone: '+254 (0) 41 475151/4',
-    headOfStation: 'Prof. James Njiru, PhD (Director General)',
+    headOfStation: 'Dr. Paul Orina, PhD (Director General)',
     coordinates: { lat: -4.0531, lng: 39.6806 }
   },
   {
@@ -39,7 +39,7 @@ export const KMFRI_STATIONS: ResearchStation[] = [
     ],
     contactEmail: 'kisumu@kmfri.go.ke',
     phone: '+254 57 2021461',
-    headOfStation: 'Dr. Christopher Aura, PhD (Centre Director)',
+    headOfStation: 'Dr. Chrispin Nyamwea (Station Coordinator)',
     coordinates: { lat: -0.1022, lng: 34.7617 }
   },
   {
@@ -58,7 +58,7 @@ export const KMFRI_STATIONS: ResearchStation[] = [
     ],
     contactEmail: 'naivasha@kmfri.go.ke',
     phone: '+254 50 2020277',
-    headOfStation: 'Dr. Edna Waithaka (Centre Director)',
+    headOfStation: 'Ms. Edna Waithaka (Station Coordinator)',
     coordinates: { lat: -0.7172, lng: 36.4310 }
   },
   {
@@ -76,7 +76,7 @@ export const KMFRI_STATIONS: ResearchStation[] = [
     ],
     contactEmail: 'shimoni@kmfri.go.ke',
     phone: '+254 722 123456',
-    headOfStation: 'Dr. David Mirera, PhD (Mariculture Coordinator)',
+    headOfStation: 'Dr. Elisha Mrabu (Station Coordinator)',
     coordinates: { lat: -4.6478, lng: 39.3822 }
   },
   {
@@ -94,7 +94,7 @@ export const KMFRI_STATIONS: ResearchStation[] = [
     ],
     contactEmail: 'kegati@kmfri.go.ke',
     phone: '+254 58 30123',
-    headOfStation: 'Paul Orina, PhD (Senior Aquaculture Scientist)',
+    headOfStation: 'Dr. George Morara (Station Coordinator)',
     coordinates: { lat: -0.6817, lng: 34.7891 }
   },
   {
@@ -111,7 +111,7 @@ export const KMFRI_STATIONS: ResearchStation[] = [
     ],
     contactEmail: 'sangoro@kmfri.go.ke',
     phone: '+254 57 2023900',
-    headOfStation: 'Kevin Obiero, PhD (Station Head)',
+    headOfStation: 'Dr. Kevin Obiero (Station Coordinator)',
     coordinates: { lat: -0.3475, lng: 34.9312 }
   },
   {
@@ -129,7 +129,7 @@ export const KMFRI_STATIONS: ResearchStation[] = [
     ],
     contactEmail: 'baringo@kmfri.go.ke',
     phone: '+254 53 2031122',
-    headOfStation: 'Cyrus Kilonzi (Station Coordinator)',
+    headOfStation: 'Dr. Kobingi Nyakeya (Station Coordinator)',
     coordinates: { lat: 0.6225, lng: 36.0125 }
   },
   {
@@ -147,7 +147,7 @@ export const KMFRI_STATIONS: ResearchStation[] = [
     ],
     contactEmail: 'turkana@kmfri.go.ke',
     phone: '+254 54 21233',
-    headOfStation: 'James Last Keyombe (Station Head)',
+    headOfStation: 'Mr. Maurice Obiero (Station Coordinator)',
     coordinates: { lat: 3.5292, lng: 35.8450 }
   }
 ];

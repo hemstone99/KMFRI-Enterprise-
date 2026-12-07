@@ -120,7 +120,7 @@ export const StationDetailView: React.FC<StationDetailViewProps> = ({ stationKey
               <h3 className="k-tag">Contact the station</h3>
               <p className="flex items-start gap-2.5">
                 <User className="w-4 h-4 text-teal-700 shrink-0 mt-0.5" aria-hidden="true" />
-                <span><span className="block text-xs text-subtle">Head of station</span><span className="font-semibold text-navy-800">{station.headOfStation}</span></span>
+                <span><span className="block text-xs text-subtle">Station lead</span><span className="font-semibold text-navy-800">{station.headOfStation}</span></span>
               </p>
               <a href={telHref(station.phone)} className="flex items-center gap-2.5 text-ink hover:text-navy-600">
                 <Phone className="w-4 h-4 text-teal-700 shrink-0" aria-hidden="true" /> {station.phone}
