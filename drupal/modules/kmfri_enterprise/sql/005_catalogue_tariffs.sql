@@ -44,20 +44,7 @@ UPDATE pricing_tiers
  WHERE register_no IS NULL
    AND service_id IN (SELECT DISTINCT service_id FROM catalogue_items WHERE fee_kes IS NOT NULL AND service_id IS NOT NULL);
 
--- 3. Seed inquiries quoted on a retired rate.
-UPDATE service_inquiries si
-  JOIN pricing_tiers old ON old.id = si.pricing_tier_id AND old.is_active = 0 AND old.register_no IS NULL
-  JOIN pricing_tiers pt ON pt.register_no = 124
-   SET si.pricing_tier_id = pt.id, si.estimated_quantity = 3, si.estimated_cost_kes = pt.cost_kes * 3
- WHERE si.reference_number = 'KMFRI-SRV-2026-8812';
-
-UPDATE service_inquiries si
-  JOIN pricing_tiers old ON old.id = si.pricing_tier_id AND old.is_active = 0 AND old.register_no IS NULL
-  JOIN pricing_tiers pt ON pt.register_no = 46
-   SET si.pricing_tier_id = pt.id, si.estimated_quantity = 10000, si.estimated_cost_kes = pt.cost_kes * 10000
- WHERE si.reference_number = 'KMFRI-SRV-2026-9041';
-
--- 4. Charter fee summaries for portfolios with catalogue tariffs.
+-- 3. Charter fee summaries for portfolios with catalogue tariffs.
 UPDATE service_charter ch
   JOIN (
     SELECT service_id, MIN(fee_kes) AS lo, MAX(fee_kes) AS hi, COUNT(fee_kes) AS n, SUM(fee_note = 'Free') AS free
@@ -71,7 +58,7 @@ UPDATE service_charter ch
          ' · ', t.n, ' published tariffs', IF(t.free > 0, ', some free', '')
        ), 150);
 
--- 5. Complete public tariff schedule: every catalogue service with its tariff and quotable tier.
+-- 4. Complete public tariff schedule: every catalogue service with its tariff and quotable tier.
 DROP VIEW IF EXISTS v_catalogue_tariffs;
 CREATE VIEW v_catalogue_tariffs AS
 SELECT

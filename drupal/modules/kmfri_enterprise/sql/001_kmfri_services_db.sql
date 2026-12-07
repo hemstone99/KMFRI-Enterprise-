@@ -510,25 +510,6 @@ INSERT INTO service_charter (service_id, service_name, statutory_turnaround_time
 (9, 'Conference Facilities & Meeting Hall Hire', 'Instant check / 24h confirmation', 'KES 25,000 – 50,000 per day', 'Facilities & Logistics Administrator'),
 (10, 'Student Industrial Attachment & Internship', 'Quarterly intake review (PSC policy)', 'KES 3,000 per 3-month term', 'Human Resource Development Coordinator');
 
--- Seed Sample Inquiries & Audit Trail
-INSERT INTO service_inquiries (id, reference_number, service_id, pricing_tier_id, preferred_station_id, client_type, full_name, organization, kra_pin, email, phone, estimated_quantity, estimated_cost_kes, client_notes, status) VALUES
-(1, 'KMFRI-SRV-2026-8812', 1, 2, 1, 'private', 'Eng. Patrick Mwangi', 'Bamburi Marine Logistics Ltd', 'P051239841K', 'p.mwangi@bamburimarine.co.ke', '+254 722 456789', 3, 37500.00, 'Urgent full environmental compliance profile for port dredging discharge monitoring.', 'quote_issued'),
-(2, 'KMFRI-SRV-2026-9041', 3, 10, 5, 'sme', 'Mama Sarah Akinyi', 'Lake Basin Agro-Aqua Enterprise', 'A009124412B', 'akinyi.farms@gmail.com', '+254 733 987654', 10, 70000.00, 'Order for 10,000 certified monosex Nile tilapia fingerlings for pond stocking in Kisii.', 'under_review'),
-(3, 'KMFRI-SRV-2026-9215', 5, 19, 1, 'researcher', 'Dr. Elena Rostova', 'Global Ocean Climate Consortium', NULL, 'e.rostova@ocean-consortium.org', '+44 20 7946 0912', 5, 4250000.00, '5-day oceanographic cruise request along North Kenya Banks for CTD & benthic sampling.', 'pending'),
-(4, 'KMFRI-SRV-2026-9430', 4, 15, 1, 'university', 'Prof. David Ochieng', 'Technical University of Mombasa', 'P000192831Z', 'd.ochieng@tum.ac.ke', '+254 710 234567', 1, 3500.00, 'Academic student voucher for graduate student thesis bathymetry and current vectors.', 'fulfilled');
-
--- Seed Inquiry History
-INSERT INTO inquiry_status_history (inquiry_id, previous_status, new_status, changed_by, remarks) VALUES
-(1, 'pending', 'under_review', 'Senior Analytical Chemist', 'Reviewing sample parameters for heavy metal scope'),
-(1, 'under_review', 'quote_issued', 'Accounts Officer', 'Formal quotation issued with 14-day validity'),
-(2, 'pending', 'under_review', 'Kegati Hatchery Supervisor', 'Hatchery stock verification for 10,000 fingerlings batch'),
-(4, 'pending', 'quote_issued', 'KeNODC Data Officer', 'Student verification completed'),
-(4, 'quote_issued', 'fulfilled', 'KeNODC Data Officer', 'Data package sent via secure download link');
-
--- Seed Client Feedback
-INSERT INTO client_feedback (inquiry_id, service_id, client_name, organization, rating_score, turnaround_adherence, scientific_accuracy_rating, customer_comments, testimonial_approved) VALUES
-(4, 4, 'Prof. David Ochieng', 'Technical University of Mombasa', 5, 'ahead_of_time', 'excellent', 'Prompt turnaround and impeccable bathymetry spatial datasets. Invaluable for university research.', 1),
-(1, 1, 'Eng. Patrick Mwangi', 'Bamburi Marine Logistics Ltd', 5, 'on_time', 'excellent', 'Accredited testing met NEMA and port authority requirements seamlessly.', 1);
 
 -- --------------------------------------------------------------------
 -- 4. DATABASE VIEWS FOR RAPID APPLICATION REPORTING
